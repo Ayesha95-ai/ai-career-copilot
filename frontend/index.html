@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Copilot — Talent & Role Fit Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+          <span class="brand-name">Career Copilot</span>
+          <span class="brand-tag">Enterprise Edition</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="topResetBtn" class="btn-ghost-sm">
+          New Evaluation
+        </button>
+        <div class="nav-status">
+          <span class="status-dot"></span>
+          <span>Smart Fallback Active</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Role Fit &amp; Skill Gap Intelligence</h1>
+      <p>Benchmark a candidate profile against up to 5 target roles with structured match scoring, gap detection, and interview prep.</p>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- Left Column: Control Panel -->
+    <aside class="panel input-panel">
+      <div class="panel-header">
+        <h2>Candidate Input</h2>
+        <div class="header-links">
+          <button type="button" id="sampleBtn" class="btn-link">Load Sample</button>
+          <span class="divider">•</span>
+          <button type="button" id="clearAllBtn" class="btn-link danger-link">Clear All</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="resumeInput">Resume / Profile Text</label>
+          <label for="resumeFileInput" class="upload-trigger">
+            Upload PDF / DOCX
+          </label>
+          <input
+            type="file"
+            id="resumeFileInput"
+            accept=".pdf,.docx,.txt"
+            class="hidden"
+          />
+        </div>
+        <div id="fileStatus" class="file-chip hidden"></div>
+        <textarea
+          id="resumeInput"
+          rows="9"
+          placeholder="Upload a PDF/DOCX resume or paste candidate details, projects, tech stack, and education..."
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="jobInput">Target Roles</label>
+          <span class="hint">Max 5 roles</span>
+        </div>
+        <div class="job-input-row">
+          <input
+            type="text"
+            id="jobInput"
+            placeholder="e.g., Backend Engineer Intern"
+          />
+          <button type="button" id="addJobBtn" class="btn-secondary">Add</button>
+        </div>
+        <div id="jobTags" class="tags-container"></div>
+      </div>
+
+      <div class="button-stack">
+        <button type="button" id="analyzeBtn" class="btn-primary full-width">
+          Run Fit Analysis
+        </button>
+        <button type="button" id="resetBtn" class="btn-secondary full-width">
+          Clear &amp; Start Fresh
+        </button>
+      </div>
+
+      <p id="errorMsg" class="error-text hidden"></p>
+    </aside>
+
+    <!-- Right Column: Results Dashboard -->
+    <section class="results-pane">
+      <div id="emptyState" class="panel empty-state">
+        <div class="empty-icon">✦</div>
+        <h3>Ready to Evaluate</h3>
+        <p>Upload a resume or paste details on the left, add at least one target role, and click <strong>Run Fit Analysis</strong>.</p>
+      </div>
+
+      <div id="loader" class="panel loader-box hidden">
+        <div class="spinner"></div>
+        <h3>Evaluating Role Compatibility...</h3>
+        <p>Running multi-role scoring and skill gap extraction via Gemini.</p>
+      </div>
+
+      <div id="resultsSection" class="results-section hidden">
+        <div class="panel summary-banner">
+          <div class="summary-top">
+            <div>
+              <span class="eyebrow">TOP RECOMMENDED ROLE</span>
+              <h2 id="bestFitRole">—</h2>
+            </div>
+            <div class="summary-meta">
+              <span id="modelBadge" class="model-pill">model: —</span>
+              <button type="button" id="resultResetBtn" class="btn-ghost-sm">
+                Reset Results
+              </button>
+            </div>
+          </div>
+          <p id="overallSummary" class="summary-text"></p>
+        </div>
+
+        <div id="jobCardsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
